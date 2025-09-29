@@ -1,0 +1,24 @@
+{% extends "/layouts/base.twig" %}
+
+{% block style %}
+	<link rel="stylesheet" href="/assets/style/login.css">
+{% endblock %}
+
+{% block main %}
+	<section>
+		<h2>S'identifier</h2>
+        <div>
+            <form action="/login" method="POST" id="loginForm">
+                <div>
+                    <label for="siret">Numero de Siret</label>
+                    <input type="text" name="siret" id="siret">
+                </div>
+                 <div>
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password">
+                </div>
+                <button>Se connecter</button>
+            </form>
+        </div>
+	</section>
+{% endblock %}

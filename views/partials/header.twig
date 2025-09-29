@@ -1,0 +1,24 @@
+{% block style %}{% endblock %}
+<header>
+	<h1>Nom du site</h1>
+	<nav>
+		<ul>
+			{% if ceo or user %}
+				<li>
+					<a href={{"/displayProfil/"~ceo.id}}>Profil</a>
+				</li>
+				<li>
+					<a href="/logout">Deconnexion</a>
+				</li>
+			{% else %}
+				<li>
+					<a href="/login">Connexion</a>
+				</li>
+				<li>
+					<a href="/register">Inscription</a>
+				</li>
+			{% endif %}
+		</ul>
+	</nav>
+
+</header>

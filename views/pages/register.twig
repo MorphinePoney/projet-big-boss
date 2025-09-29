@@ -1,0 +1,64 @@
+{% extends "layouts/base.twig" %}
+
+{% block style %}
+	<link rel="stylesheet" href="">
+{% endblock %}
+
+{% block main %}
+	<section>
+		<h2>
+			{% if ceo %}
+				Modification de l'entreprise
+
+			{% else %}
+
+				Inscription de l'entreprise
+			{% endif %}
+		</h2>
+		<div>
+			<form action={% if ceo %} "/modifyProfil" {% else %} "/register" {% endif %} method="POST" id="registerForm">
+				<div>
+					<label for="companyName">Raison Social</label>
+					<input type="text" name="companyName" id="companyName" value ="{{ceo.companyName}}">
+					{% if errors.companyName %}
+						<p>{{errors.companyName}}</p>
+					{% endif %}
+				</div>
+				<div>
+					<label for="siret">Numero de Siret</label>
+					<input type="text" name="siret" id="siret" value ="{{ceo.siret}}">
+					{% if errors.siret %}
+						<p>{{errors.siret}}</p>
+					{% endif %}
+				</div>
+				<div>
+					<label for="password">Mot de Passe</label>
+					<input type="password" name="password" id="password">
+					{% if errors.password %}
+						<p>{{errors.password}}</p>
+					{% endif %}
+				</div>
+				<div>
+                {% if not ceo %}
+                
+					<label for="confirmpassword">Mot de Passe</label>
+					<input type="password" name="confirmpassword" id="confirmpassword">
+                    {% endif %}
+				</div>
+				<div>
+					<label for="directorName">Nom du Directeur(optionnel)</label>
+					<input type="text" name="directorName" id="directorName" value ="{{ceo.directorName}}">
+					{% if errors.directorName %}
+						<p>{{errors.directorName}}</p>
+					{% endif %}
+				</div>
+				<div>
+					<button>{% if ceo %}Modification {% else %}Inscription{% endif %}
+                     </button>
+				</div>
+			</form>
+		</div>
+	</section>
+
+
+{% endblock %}
