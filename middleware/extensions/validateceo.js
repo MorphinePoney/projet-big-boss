@@ -26,9 +26,9 @@ module.exports = Prisma.defineExtension({
                     throw error;
                     
                 }
-                return query(args)
-                }
                 
+                }
+                return query(args)
             }
         }
     }

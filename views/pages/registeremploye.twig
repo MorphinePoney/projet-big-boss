@@ -1,0 +1,48 @@
+{% extends "layouts/base.twig" %}
+
+{% block style %}
+	<link rel="stylesheet" href="">
+{% endblock %}
+
+{% block main %}
+	<section>
+		<h2 class="text-4xl font-bold text-blue-500 mb-10  w-full text-center">
+			{% if employe and employe.id %}Modification d'un employe{% else %}Ajouter un employe{% endif %}
+		</h2>
+		<div>
+			<form action="{% if employe and employe.id %}/employes/profil/{{ employe.id }}{% else %}/addEmploye{% endif %}" method="post" class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-lg space-y-4">
+				<label for="lastName" class="block text-gray-700 font-medium mb-1">Son nom</label>
+				<input type="text" name="lastName" id="lastNameEmploye" value="{{ values.lastName|default(employe.lastName|default('')) }}" class="w-full p-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400">
+                {% if errors.lastName %}
+						<p>{{errors.lastName}}</p>
+					{% endif %}
+				<label for="firstName" class="block text-gray-700 font-medium mb-1">Son prenom</label>
+				<input type="text" name="firstName" id="firstNameEmploye" value="{{ values.firstName|default(employe.firstName|default('')) }}" class="w-full p-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400">
+                {% if errors.firstName %}
+						<p>{{errors.firstName}}</p>
+					{% endif %}
+				<label for="mail" class="block text-gray-700 font-medium mb-1">Son mail</label>
+				<input type="text" name="mail" id="mailEmploye" value="{{ values.mail|default(employe.mail|default('')) }}" class="w-full p-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400">
+                {% if errors.mail %}
+						<p>{{errors.mail}}</p>
+					{% endif %}
+				<label for="password" class="block text-gray-700 font-medium mb-1">Son mot de passe</label>
+				<input type="password" name="password" id="passwordEmploye" class="w-full p-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400">
+                {% if errors.password %}
+						<p>{{errors.password}}</p>
+					{% endif %}
+				<label for="age" class="block text-gray-700 font-medium mb-1">Son age</label>
+				<input type="text" name="age" id="ageEmploye" value="{{ values.age|default(employe.age|default('')) }}" class="w-full p-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400">
+                {% if errors.age %}
+						<p>{{errors.age}}</p>
+					{% endif %}
+				<label for="gender" class="block text-gray-700 font-medium mb-1">Son genre</label>
+				<input type="text" name="gender" id="genderEmploye" value="{{ values.gender|default(employe.gender|default('')) }}" class="w-full p-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400">
+                {% if errors.gender %}
+						<p>{{errors.gender}}</p>
+					{% endif %}
+                <button type="submit" class="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition">{% if employe and employe.id %}Mettre à jour{% else %}Ajouter{% endif %}</button>
+			</form>
+		</div>
+	</section>
+{% endblock %}

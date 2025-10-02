@@ -10,6 +10,7 @@ const authGuard = async (req, res, next) => {
 
         })
         if (ceo) {
+            req.ceo = ceo
             return next()
         }
         throw new Error("Utilisateur non connecté")

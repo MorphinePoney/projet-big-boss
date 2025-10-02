@@ -70,9 +70,30 @@ exports.displayHome = async (req, res) => {
             id: req.session.ceo.id
         }
     })
+    const employe = await prisma.employe.findMany({
+            where : {
+                ceoId : req.session.ceo.id
+            },
+            include:{
+                computer : true
+            }
+        })
+
+    const computer = await prisma.computer.findMany({
+        where : {
+            ceoId : req.session.ceo.id
+        }
+    }) 
+    
+    const availableComputers = await prisma.computer.findMany({
+            where: { ceoId: req.session.ceo.id, employe: null }
+        })
 
     res.render("pages/home.twig", {
         ceo: ceo,
+        employes: employe,
+        computers : computer,
+        availableComputers : availableComputers,
         errorDelete: req.session.errorRequest
     }
     );
@@ -112,5 +133,22 @@ exports.modifyProfil = async (req, res) => {
         res.render("pages/register.twig", {
             error: error
         })
+    }
+}
+
+exports.displayCalendar = async(req,res)=>{
+    try {
+        const ceo = req.session.ceo
+        const employes = await prisma.employe.findMany({
+            where : {
+                ceoId:ceo.id
+            },
+            include :{computer:true}
+        })
+        res.render("pages/calendar.twig",{
+            ceo : ceo
+        })
+    } catch (error) {
+        res.redirect("/home")
     }
 }

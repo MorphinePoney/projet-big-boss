@@ -1,24 +1,53 @@
 {% block style %}{% endblock %}
-<header>
-	<h1>Nom du site</h1>
-	<nav>
-		<ul>
-			{% if ceo or user %}
-				<li>
-					<a href={{"/displayProfil/"~ceo.id}}>Profil</a>
-				</li>
-				<li>
-					<a href="/logout">Deconnexion</a>
-				</li>
-			{% else %}
-				<li>
-					<a href="/login">Connexion</a>
-				</li>
-				<li>
-					<a href="/register">Inscription</a>
-				</li>
-			{% endif %}
-		</ul>
-	</nav>
+<header class="bg-[#91E9FF] shadow-md sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    
+    <div class="text-2xl font-bold ">Gestion entreprise</div>
+ 
+    <button id="menu-btn" class="md:hidden text-blue-800 focus:outline-none">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" 
+           viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+	{% if ceo %}
 
+    <ul class="hidden md:flex gap-6 mr-8 text-lg font-medium text-gray-700">
+      <li><a href="/home" class="hover:text-blue-600">Accueil</a></li>
+      <li><a href="/calendar" class="hover:text-blue-600">Calendrier</a></li>
+	  <li><a href="/logout" class="hover:text-blue-600">Deconnexion</a></li>
+    </ul>
+  </div>
+
+  {% else %}
+	<ul class="hidden md:flex gap-6 mr-8 text-lg font-medium text-gray-700">
+      <li><a href="/register" class="hover:text-blue-600">S'inscrire</a></li>
+      <li><a href="/login" class="hover:text-blue-600">Se connecter</a></li>
+    </ul>
+  </div>
+
+  {% endif %}
+
+	{% if ceo %}
+  <ul id="mobile-menu" class="hidden flex-col bg-[#91E9FF] text-lg font-medium text-gray-700 px-6 py-4 space-y-4 md:hidden transition-all duration-300 ease-in-out transform opacity-0 -translate-y-5">
+    <li><a href="/home" class="hover:text-blue-600">Accueil</a></li>
+    <li><a href="/" class="hover:text-blue-600">Calendrier</a></li>
+	<li><a href="/logout" class="hover:text-blue-600">Deconnexion</a></li>
+  </ul>
+  </div>
+  </header>
+
+
+{% else %}
+	<ul id="mobile-menu"  class="hidden flex-col bg-[#91E9FF] text-lg font-medium text-gray-700 px-6 py-4 space-y-4 md:hidden transition-all duration-300 ease-in-out transform opacity-0 -translate-y-5">
+      <li><a href="/register" class="hover:text-blue-600">S'inscrire</a></li>
+      <li><a href="/login" class="hover:text-blue-600">Se connecter</a></li>
+    </ul>
+  </div>
 </header>
+{% endif %}
+
+{% block scripts %}
+<script src="assets/js/header.js"></script>
+{% endblock %}

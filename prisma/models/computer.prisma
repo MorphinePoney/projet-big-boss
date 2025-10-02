@@ -1,5 +1,9 @@
 model Computer{
     id Int @id @default(autoincrement())
-    macAdress String @db.VarChar(255)
-    employe Employe? 
+    name String @db.VarChar(255)
+    macAddress String @unique @db.VarChar(255)
+    employe Employe ?
+    ceo        Ceo      @relation(fields: [ceoId], references: [id])
+    ceoId      Int
+
 }

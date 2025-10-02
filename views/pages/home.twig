@@ -1,19 +1,86 @@
 {% extends "layouts/base.twig" %}
 
 {% block style %}
-<link rel="stylesheet" href="/assets.style.home.css">
+	<link rel="stylesheet" href="/assets.style.home.css">
 {% endblock %}
 
 {% block main %}
-    <div>
-    {{errorRequest}}
-    </div>
-    <h2>Liste des employés</h2>
-    <div>
-        {% for item in items %}
-            <article>
-            <h3>Employé</h3>
-            </article>
-        {% endfor %}
-    </div>
+	<section class="p-8 bg-gray-50 w-full max-w-screen">
+		{% if errorRequest %}
+			<div class="bg-red-100 text-red-700 p-4 rounded-lg">
+				{{errorRequest}}
+			{% endif %}
+		</div>
+		<h2 class="text-4xl font-bold text-blue-500 mb-10  w-full text-center">Liste des employés</h2>
+		<div class="text-gray-500 flex flex-column flex-wrap justify-around items-start w-full">
+			{% for employe in employes %}
+
+				<article class="flex flex-col items-center p-4 bg-white rounded-lg shadow m-2 w-64">
+					<h3>{{employe.lastName}}{{employe.firstName}}</h3>
+					<p>
+						Mail :{{employe.mail}}</p>
+					<p>
+						Age :{{employe.age|default('Non renseigné')}}</p>
+					<p>
+						Genre :{{ employe.gender|default('Non renseigné') }}</p>
+					<a href="/employes/profil/{{employe.id}}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg w-[150px] flex justify-center mb-5">Modifier</a>
+					<a href="/deleteEmploye/{{employe.id}}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg w-[150px] flex justify-center mb-5">Supprimer</a>
+				</article>
+			{% else %}
+				<p>Aucun employé trouvé.</p>
+			{% endfor %}
+
+		</div>
+	</section>
+	<div class="flex justify-center ">
+		<a href="/addEmploye" id="addEmploye" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg w-[400px] flex justify-center">Ajouter un employé</a>
+	</div>
+	<section class="p-8 bg-gray-50 w-full max-w-screen">
+		<h2 class="text-4xl font-bold text-blue-500 mb-10  w-full text-center">Liste des ordinateurs</h2>
+		<div class="text-gray-500 flex flex-column flex-wrap justify-around items-start w-full">
+			{% for computer in computers %}
+				<article class="flex flex-col items-center p-4 bg-white rounded-lg shadow m-2 w-64">
+					<p>{{computer.name}}</p>
+					<p>{{computer.macAddress}}</p>
+					<a href="/computer/profil/{{computer.id}}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg mb-5">Modifier</a>
+					<a href="/deleteComputer/{{computer.id}}" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg mb-5">Supprimer</a>
+				</article>
+			{% else %}
+				<p>Aucun ordinateur trouvé.</p>
+			{% endfor %}
+		</div>
+	</section>
+	<div class="flex justify-center">
+		<a href="./addComputer" id="addComputer" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg w-[400px] flex justify-center">Ajouter un ordinateur</a>
+	</div>
+	<section class="p-8 bg-gray-50 w-full max-w-screen">
+		<h2 class="text-4xl font-bold text-blue-500 mb-10  w-full text-center">Association</h2>
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+			{% for e in employes %}
+				<div class="bg-white shadow-md rounded-lg p-6 flex flex-col justify-between">
+					<h3 class="text-xl font-semibold text-gray-700 mb-4">{{ e.lastName }}
+						{{ e.firstName }}</h3>
+					<form action="/assign-computer/{{ e.id }}" method="post" class="flex flex-col gap-3">
+						<select name="computerId" class="border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+							<option value="">----</option>
+							{% for c in availableComputers %}
+								<option value="{{ c.id }}" {% if e.computer and e.computer.id == c.id %} selected {% endif %}>
+									{{ c.name }}
+								</option>
+							{% endfor %}
+						</select>
+						<button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">Attribuer</button>
+					</form>
+					<div class="mt-4 text-gray-600 text-sm">
+						{% if e.computer %}
+							<p>PC actuel :
+								{{ e.computer.name }}</p>
+						{% else %}
+							<p>Pas d’ordinateur attribué</p>
+						{% endif %}
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	</section>
 {% endblock %}

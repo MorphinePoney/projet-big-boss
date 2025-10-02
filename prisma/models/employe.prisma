@@ -1,7 +1,7 @@
 model Employe{
     id Int @id @default(autoincrement())
     lastName String @db.VarChar(255)
-    firsrName String @db.VarChar(255)
+    firstName String @db.VarChar(255)
     mail String @unique @db.VarChar(255)
     password String @db.VarChar(255)
     age Int? @db.Int

@@ -1,0 +1,22 @@
+{% extends "layouts/base.twig" %}
+
+{% block style %}
+	<link rel="stylesheet" href="">
+{% endblock %}
+
+{% block main %}
+<section>
+    <h2 class="text-4xl font-bold text-blue-500 mb-10  w-full text-center">Ajout d'un nouvel ordinateur</h2>
+    <div>
+        <form action="{% if computer and computer.id %}/computer/profil/{{ computer.id }}{% else %}/addComputer{% endif %}" method="post" class="max-w-md mx-auto bg-white p-6 rounded-lg shadow-lg space-y-4">
+        <label for="macAddress" class="block text-gray-700 font-medium mb-1">Adress Mac</label>
+        <input type="text" name="macAddress" value="{{computer.macAddress}}" class="w-full p-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400">
+        <label for="name" class="block text-gray-700 font-medium mb-1">Nom de l'ordinateur</label>
+        <input type="text" name="name" value="{{computer.name}}" class="w-full p-1 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-400">
+        <button type="submit" class="w-full bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition">{% if computer and computer.id %}Mettre à jour{% else %}Ajouter{% endif %}</button>
+        </form>
+    </div>
+
+
+</section>
+{% endblock %}

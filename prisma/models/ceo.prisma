@@ -5,4 +5,5 @@ model Ceo{
     password String @db.VarChar(255)
     directorName String? @db.VarChar(255)
     employes Employe[]
+    computer Computer[]
 }
